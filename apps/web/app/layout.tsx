@@ -5,7 +5,7 @@ import { karla, newsreader, plexMono } from './fonts';
 import './globals.css';
 
 export const metadata: Metadata = {
-  title: 'Marginalia — Collaborative Notes',
+  title: 'Marginalia | Collaborative Notes',
   description: 'A shared manuscript with a living margin, local-first sync, and CRDT conflict resolution.',
 };
 
