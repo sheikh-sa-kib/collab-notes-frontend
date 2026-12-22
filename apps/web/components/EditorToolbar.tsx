@@ -76,7 +76,7 @@ export function EditorToolbar({ editor, readOnly }: EditorToolbarProps) {
   return (
     <div
       aria-label="Editor formatting toolbar"
-      className="flex flex-col items-center gap-2 p-1.5 rounded-[6px] select-none sticky top-20 z-20"
+      className="flex flex-col items-center gap-2 p-1.5 rounded-xl select-none sticky top-20 z-20"
     >
       {controls.map((c) => {
         const Icon = c.icon;
@@ -87,10 +87,10 @@ export function EditorToolbar({ editor, readOnly }: EditorToolbarProps) {
             onClick={c.action}
             aria-label={c.name}
             aria-pressed={c.isActive}
-            className={`w-8 h-8 rounded-[4px] flex items-center justify-center transition-all cursor-pointer ${
+            className={`w-8 h-8 rounded-lg flex items-center justify-center transition-all cursor-pointer ${
               c.isActive
-                ? 'opacity-100 bg-[#F4F5F7] text-[#2C4BD8]'
-                : 'opacity-40 hover:opacity-100 hover:bg-[#F4F5F7] text-[#14161A]'
+                ? 'bg-paper-raised text-quill'
+                : 'text-ink-2 hover:bg-paper-raised hover:text-ink'
             }`}
           >
             <Icon className="w-4 h-4" strokeWidth={1.5} />

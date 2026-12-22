@@ -148,19 +148,19 @@ export function ShareModal({ slug }: { slug: string }) {
       <div className="absolute inset-0" onClick={() => router.back()} />
 
       {/* Modal Surface per Design §3: --color-paper-raised */}
-      <div className="relative w-full max-w-md bg-white border border-[#E3E5EA] rounded-[10px] shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 z-10 animate-in zoom-in-95 duration-150">
+      <div className="relative w-full max-w-md bg-white border border-rule rounded-[10px] shadow-[0_8px_30px_rgba(0,0,0,0.12)] p-6 z-10 animate-in zoom-in-95 duration-150">
         {/* Header */}
-        <div className="flex items-center justify-between pb-4 border-b border-[#E3E5EA] mb-5">
+        <div className="flex items-center justify-between pb-4 border-b border-rule mb-5">
           <div className="flex items-center gap-2">
-            <Shield className="w-4 h-4 text-[#2C4BD8]" />
-            <h2 className="font-serif text-lg font-semibold text-[#14161A]">
+            <Shield className="w-4 h-4 text-quill" />
+            <h2 className="font-serif text-lg font-semibold text-ink">
               Share manuscript
             </h2>
           </div>
           <button
             type="button"
             onClick={() => router.back()}
-            className="text-[#8A9099] hover:text-[#14161A] p-1 rounded-sm hover:bg-[#F4F5F7] transition-colors cursor-pointer"
+            className="text-ink-3 hover:text-ink p-1 rounded-sm hover:bg-paper-sunk transition-colors cursor-pointer"
             aria-label="Close modal"
           >
             <X className="w-4 h-4" />
@@ -168,7 +168,7 @@ export function ShareModal({ slug }: { slug: string }) {
         </div>
 
         {error && (
-          <div className="mb-4 p-2.5 rounded-[4px] bg-[#B4402B]/10 border border-[#B4402B]/20 text-[#B4402B] text-xs">
+          <div className="mb-4 p-2.5 rounded-lg bg-danger/10 border border-danger/20 text-danger text-xs">
             {error}
           </div>
         )}
@@ -176,7 +176,7 @@ export function ShareModal({ slug }: { slug: string }) {
         {/* Invite New Member Form (Owners only) */}
         {isOwner && (
           <form onSubmit={handleInvite} className="mb-6">
-            <label className="block text-xs font-medium text-[#4A4F58] mb-1.5 uppercase tracking-wider">
+            <label className="block text-xs font-medium text-ink-2 mb-1.5">
               Add Collaborator
             </label>
             <div className="flex gap-2">
@@ -186,12 +186,12 @@ export function ShareModal({ slug }: { slug: string }) {
                 value={inviteEmail}
                 onChange={(e) => setInviteEmail(e.target.value)}
                 placeholder="colleague@example.com"
-                className="flex-1 h-9 px-3 text-xs rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] focus:outline-none focus:border-[#2C4BD8] focus:bg-white transition-colors"
+                className="flex-1 h-9 px-3 text-xs rounded-lg bg-paper-sunk border border-rule text-ink focus:outline-none focus:border-quill focus:bg-white transition-colors"
               />
               <select
                 value={inviteRole}
                 onChange={(e) => setInviteRole(e.target.value as Role)}
-                className="h-9 px-2 text-xs rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] focus:outline-none focus:border-[#2C4BD8] cursor-pointer"
+                className="h-9 px-2 text-xs rounded-lg bg-paper-sunk border border-rule text-ink focus:outline-none focus:border-quill cursor-pointer"
               >
                 <option value="editor">Editor</option>
                 <option value="commenter">Commenter</option>
@@ -200,7 +200,7 @@ export function ShareModal({ slug }: { slug: string }) {
               <button
                 type="submit"
                 disabled={inviting}
-                className="h-9 px-3 rounded-[4px] bg-[#14161A] hover:bg-[#2C4BD8] text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
+                className="h-9 px-3 rounded-lg bg-ink hover:bg-quill text-white text-xs font-medium flex items-center gap-1.5 transition-colors cursor-pointer disabled:opacity-50"
               >
                 <UserPlus className="w-3.5 h-3.5" />
                 <span>{inviting ? 'Adding…' : 'Invite'}</span>
@@ -211,14 +211,14 @@ export function ShareModal({ slug }: { slug: string }) {
 
         {/* Member List */}
         <div>
-          <label className="block text-xs font-medium text-[#4A4F58] mb-2 uppercase tracking-wider">
+          <label className="block text-xs font-medium text-ink-2 mb-2">
             Who has access ({members.length})
           </label>
 
           {loading ? (
-            <div className="py-6 text-center text-xs text-[#8A9099]">Loading members…</div>
+            <div className="py-6 text-center text-xs text-ink-3">Loading members…</div>
           ) : (
-            <div className="divide-y divide-[#E3E5EA] max-h-56 overflow-y-auto">
+            <div className="divide-y divide-rule max-h-56 overflow-y-auto">
               {members.map((member) => {
                 const color = colorForSeed(member.colorSeed);
                 const isMemberOwner = member.role === 'owner';
@@ -236,10 +236,10 @@ export function ShareModal({ slug }: { slug: string }) {
                         {(member.name || 'U').charAt(0).toUpperCase()}
                       </div>
                       <div className="min-w-0">
-                        <div className="font-medium text-[#14161A] truncate">
+                        <div className="font-medium text-ink truncate">
                           {member.name}
                         </div>
-                        <div className="text-[#8A9099] text-[11px] truncate">
+                        <div className="text-ink-3 text-[11px] truncate">
                           {member.email}
                         </div>
                       </div>
@@ -251,7 +251,7 @@ export function ShareModal({ slug }: { slug: string }) {
                           <select
                             value={member.role}
                             onChange={(e) => handleRoleChange(member.id, e.target.value as Role)}
-                            className="h-7 px-1.5 text-xs rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] focus:outline-none focus:border-[#2C4BD8] cursor-pointer"
+                            className="h-7 px-1.5 text-xs rounded-lg bg-paper-sunk border border-rule text-ink focus:outline-none focus:border-quill cursor-pointer"
                           >
                             <option value="editor">Editor</option>
                             <option value="commenter">Commenter</option>
@@ -261,13 +261,13 @@ export function ShareModal({ slug }: { slug: string }) {
                             type="button"
                             onClick={() => handleRemove(member.id)}
                             title="Remove collaborator"
-                            className="text-[#8A9099] hover:text-[#B4402B] p-1 rounded-sm transition-colors cursor-pointer"
+                            className="text-ink-3 hover:text-danger p-1 rounded-sm transition-colors cursor-pointer"
                           >
                             <Trash2 className="w-3.5 h-3.5" />
                           </button>
                         </>
                       ) : (
-                        <span className="capitalize px-2 py-0.5 rounded-[4px] bg-[#F4F5F7] text-[11px] text-[#4A4F58] font-mono">
+                        <span className="capitalize px-2 py-0.5 rounded-lg bg-paper-sunk text-[11px] text-ink-2 font-mono">
                           {member.role}
                         </span>
                       )}
@@ -280,16 +280,16 @@ export function ShareModal({ slug }: { slug: string }) {
         </div>
 
         {/* Link Sharing Status & Copy */}
-        <div className="mt-6 pt-4 border-t border-[#E3E5EA] flex items-center justify-between gap-3 text-xs">
-          <span className="text-[#8A9099] text-[11px]">
+        <div className="mt-6 pt-4 border-t border-rule flex items-center justify-between gap-3 text-xs">
+          <span className="text-ink-3 text-[11px]">
             Restricted link · only invited collaborators can access
           </span>
           <button
             type="button"
             onClick={handleCopyLink}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] border border-[#E3E5EA] hover:border-[#14161A] text-[#14161A] font-medium transition-colors cursor-pointer shrink-0"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-rule hover:border-ink text-ink font-medium transition-colors cursor-pointer shrink-0"
           >
-            {copied ? <Check className="w-3 h-3 text-[#1F7A5C]" /> : null}
+            {copied ? <Check className="w-3 h-3 text-ok" /> : null}
             <span>{copied ? 'Copied!' : 'Copy link'}</span>
           </button>
         </div>

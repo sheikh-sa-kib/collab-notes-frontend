@@ -22,14 +22,14 @@ export function PresenceRail() {
   return (
     <div
       aria-label="Presence rail"
-      className="relative w-14 shrink-0 select-none pointer-events-none"
+      className="relative hidden sm:block w-14 shrink-0 select-none pointer-events-none"
     >
       {/* The 2px Margin Rule */}
       <div
         className={`absolute right-4 top-0 bottom-0 w-[2px] transition-all duration-300 ${
           isDashed
-            ? 'border-r-2 border-dashed border-[#C8CCD4]'
-            : 'bg-[#E3E5EA] animate-margin-draw'
+            ? 'border-r-2 border-dashed border-rule-strong'
+            : 'bg-rule animate-margin-draw'
         }`}
       />
 
@@ -69,15 +69,15 @@ export function PresenceRail() {
                   </div>
 
                   {/* Hover Expanded Label */}
-                  <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden group-hover:flex items-center gap-1.5 px-2.5 py-1 bg-white border border-[#E3E5EA] shadow-md rounded-[4px] whitespace-nowrap z-50 pointer-events-none animate-in fade-in zoom-in-95 duration-100">
+                  <div className="absolute left-6 top-1/2 -translate-y-1/2 hidden group-hover:flex items-center gap-1.5 px-2.5 py-1 bg-white border border-rule shadow-md rounded-lg whitespace-nowrap z-50 pointer-events-none animate-in fade-in zoom-in-95 duration-100">
                     <span
                       className="w-2 h-2 rounded-full"
                       style={{ backgroundColor: color }}
                     />
-                    <span className="font-medium text-[#14161A] text-xs">
+                    <span className="font-medium text-ink text-xs">
                       {peer.name}
                     </span>
-                    <span className="text-[#8A9099] text-[11px]">
+                    <span className="text-ink-3 text-[11px]">
                       · {peer.role || 'editing'}
                     </span>
                   </div>
@@ -87,7 +87,7 @@ export function PresenceRail() {
 
             {group.length > 3 && (
               <div
-                className="w-5 h-5 rounded-full bg-[#E3E5EA] text-[#4A4F58] text-[9px] font-bold flex items-center justify-center -ml-2.5 z-10"
+                className="w-5 h-5 rounded-full bg-rule text-ink-2 text-[9px] font-bold flex items-center justify-center -ml-2.5 z-10"
               >
                 +{group.length - 3}
               </div>

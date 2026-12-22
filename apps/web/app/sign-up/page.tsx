@@ -3,6 +3,7 @@
 import React, { useState } from 'react';
 import { useRouter } from 'next/navigation';
 import Link from 'next/link';
+import { AuthShell } from '@/components/AuthShell';
 
 export default function SignUpPage() {
   const router = useRouter();
@@ -40,25 +41,16 @@ export default function SignUpPage() {
   };
 
   return (
-    <div className="w-full max-w-sm mx-auto my-auto py-16 px-4">
-      <div className="mb-8 text-center">
-        <h1 className="font-serif text-3xl font-semibold text-[#14161A] mb-2">
-          Create an account
-        </h1>
-        <p className="text-[0.9375rem] text-[#4A4F58]">
-          Start writing collaboratively in Marginalia
-        </p>
-      </div>
-
+    <AuthShell title="Create an account" intro="Start a note, then invite people to write it with you.">
       {error && (
-        <div className="mb-6 p-3 rounded-[4px] bg-[#B4402B]/10 border border-[#B4402B]/20 text-[#B4402B] text-sm">
+        <div className="mb-6 p-3 rounded-lg bg-danger/10 border border-danger/20 text-danger text-sm">
           {error}
         </div>
       )}
 
       <form onSubmit={handleSubmit} className="space-y-4">
         <div>
-          <label className="block text-xs font-medium text-[#4A4F58] mb-1.5 uppercase tracking-wider">
+          <label className="block text-sm font-medium text-ink-2 mb-1.5">
             Your name
           </label>
           <input
@@ -66,13 +58,13 @@ export default function SignUpPage() {
             required
             value={name}
             onChange={(e) => setName(e.target.value)}
-            className="w-full h-10 px-3 rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] text-sm focus:outline-none focus:border-[#2C4BD8] focus:bg-white transition-colors"
+            className="w-full h-11 px-3 rounded-lg bg-paper-raised border border-rule-strong text-ink text-base focus:outline-none focus:border-quill focus:bg-white transition-colors"
             placeholder="Nadia"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#4A4F58] mb-1.5 uppercase tracking-wider">
+          <label className="block text-sm font-medium text-ink-2 mb-1.5">
             Email
           </label>
           <input
@@ -80,13 +72,13 @@ export default function SignUpPage() {
             required
             value={email}
             onChange={(e) => setEmail(e.target.value)}
-            className="w-full h-10 px-3 rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] text-sm focus:outline-none focus:border-[#2C4BD8] focus:bg-white transition-colors"
+            className="w-full h-11 px-3 rounded-lg bg-paper-raised border border-rule-strong text-ink text-base focus:outline-none focus:border-quill focus:bg-white transition-colors"
             placeholder="name@example.com"
           />
         </div>
 
         <div>
-          <label className="block text-xs font-medium text-[#4A4F58] mb-1.5 uppercase tracking-wider">
+          <label className="block text-sm font-medium text-ink-2 mb-1.5">
             Password (at least 8 characters)
           </label>
           <input
@@ -95,7 +87,7 @@ export default function SignUpPage() {
             minLength={8}
             value={password}
             onChange={(e) => setPassword(e.target.value)}
-            className="w-full h-10 px-3 rounded-[4px] bg-[#F4F5F7] border border-[#E3E5EA] text-[#14161A] text-sm focus:outline-none focus:border-[#2C4BD8] focus:bg-white transition-colors"
+            className="w-full h-11 px-3 rounded-lg bg-paper-raised border border-rule-strong text-ink text-base focus:outline-none focus:border-quill focus:bg-white transition-colors"
             placeholder="••••••••"
           />
         </div>
@@ -103,18 +95,18 @@ export default function SignUpPage() {
         <button
           type="submit"
           disabled={loading}
-          className="w-full h-10 rounded-[4px] bg-[#14161A] hover:bg-[#2C4BD8] text-white text-sm font-medium transition-colors cursor-pointer disabled:opacity-50"
+          className="w-full h-11 rounded-lg bg-quill hover:bg-quill-strong text-white text-sm font-medium transition-colors cursor-pointer disabled:opacity-50"
         >
           {loading ? 'Creating account…' : 'Create account'}
         </button>
       </form>
 
-      <div className="mt-6 text-center text-xs text-[#4A4F58]">
+      <div className="mt-6 text-center text-sm text-ink-2">
         Already have an account?{' '}
-        <Link href="/sign-in" className="text-[#2C4BD8] hover:underline font-medium">
+        <Link href="/sign-in" className="text-quill hover:underline font-medium">
           Sign in
         </Link>
       </div>
-    </div>
+    </AuthShell>
   );
 }

@@ -37,7 +37,7 @@ export function NewNoteButton() {
       type="button"
       onClick={handleCreate}
       disabled={loading}
-      className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] bg-[#14161A] hover:bg-[#2C4BD8] text-white text-sm font-medium transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
+      className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg bg-quill hover:bg-quill-strong text-white text-sm font-medium transition-colors cursor-pointer disabled:opacity-60 shadow-xs"
     >
       <Plus className="w-3.5 h-3.5" />
       <span>{loading ? 'Creating…' : 'New note'}</span>

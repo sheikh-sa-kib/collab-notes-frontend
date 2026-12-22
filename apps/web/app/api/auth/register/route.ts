@@ -7,7 +7,7 @@ import { successResponse, errorResponse } from '@/lib/errors';
 const RegisterSchema = z.object({
   email: z.string().email(),
   name: z.string().trim().min(1).max(60), // users.name CHECKs btrim length
-  password: z.string().min(6),
+  password: z.string().min(8).max(200),
 });
 
 export async function POST(req: NextRequest) {
@@ -47,7 +47,7 @@ export async function POST(req: NextRequest) {
     const token = await createSession(
       user.id,
       req.headers.get('user-agent'),
-      req.headers.get('x-forwarded-for') || null
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null
     );
 
     const res = successResponse(

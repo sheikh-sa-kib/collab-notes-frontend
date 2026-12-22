@@ -41,53 +41,48 @@ export default async function DocumentListPage() {
   );
 
   return (
-    <div className="w-full max-w-[1040px] mx-auto px-6 py-12 flex-1">
-      {/* Index Header */}
-      <div className="flex items-center justify-between pb-6 mb-2 border-b border-[#E3E5EA]">
+    <div className="w-full max-w-[1040px] mx-auto px-6 py-10 flex-1">
+      <div className="flex flex-wrap items-end justify-between gap-4 mb-6">
         <div>
-          <h1 className="font-serif text-2xl font-semibold text-[#14161A] tracking-tight">
-            Your notes
-          </h1>
-          <p className="text-xs text-[#8A9099] mt-0.5">
-            {rows.length} {rows.length === 1 ? 'manuscript' : 'manuscripts'}
+          <h1 className="font-serif text-3xl font-semibold text-ink">Your notes</h1>
+          <p className="text-sm text-ink-3 mt-1">
+            {rows.length} {rows.length === 1 ? 'note' : 'notes'}
           </p>
         </div>
         <NewNoteButton />
       </div>
 
-      {/* Document List — Manuscript Index Rows per Design §8 */}
       {rows.length === 0 ? (
-        <div className="py-24 text-center">
-          <p className="font-serif italic text-lg text-[#8A9099] mb-4">
-            No notes yet. Start writing your first manuscript.
-          </p>
+        <div className="sheet py-16 pr-6">
+          <p className="font-serif text-2xl text-ink mb-2">Nothing written yet</p>
+          <p className="text-ink-2 mb-5">Start a note, then share it to write with someone else.</p>
           <NewNoteButton />
         </div>
       ) : (
-        <div className="divide-y divide-[#E3E5EA]">
+        <div className="bg-paper-raised border border-rule rounded-xl divide-y divide-rule overflow-hidden">
           {rows.map((doc) => {
             const timeAgo = formatDistanceToNow(new Date(doc.updated_at), { addSuffix: true });
-            const preview = doc.snippet || 'Empty note…';
+            const preview = doc.snippet || 'Empty note';
             const otherMembers = doc.members.filter((m) => m.id !== user.id);
 
             return (
               <Link
                 key={doc.id}
                 href={`/d/${doc.slug}`}
-                className="group flex flex-col sm:flex-row sm:items-baseline justify-between py-4 px-2 -mx-2 rounded-[4px] hover:bg-[#F4F5F7]/60 transition-colors"
+                className="group flex flex-col sm:flex-row sm:items-center justify-between gap-1 py-4 px-5 hover:bg-paper-sunk/60 transition-colors"
               >
                 {/* Left: Title & Snippet */}
                 <div className="min-w-0 pr-4 flex-1">
-                  <h2 className="font-serif text-lg font-medium text-[#14161A] group-hover:text-[#2C4BD8] transition-colors truncate">
+                  <h2 className="font-serif text-lg font-medium text-ink group-hover:text-quill transition-colors truncate">
                     {doc.title || 'Untitled'}
                   </h2>
-                  <p className="text-[0.9375rem] text-[#4A4F58] truncate font-serif italic mt-0.5 max-w-[68ch]">
+                  <p className="text-[0.9375rem] text-ink-2 truncate font-serif mt-0.5 max-w-[68ch]">
                     {preview}
                   </p>
                 </div>
 
                 {/* Right: Members Avatars & Time */}
-                <div className="flex items-center gap-4 shrink-0 mt-2 sm:mt-0 text-xs text-[#8A9099]">
+                <div className="flex items-center gap-4 shrink-0 mt-2 sm:mt-0 text-xs text-ink-3">
                   {/* Member Ticks */}
                   {otherMembers.length > 0 && (
                     <div className="flex items-center -space-x-1.5">
@@ -105,14 +100,14 @@ export default async function DocumentListPage() {
                         );
                       })}
                       {otherMembers.length > 3 && (
-                        <div className="w-4 h-4 rounded-full bg-[#E3E5EA] text-[#4A4F58] text-[8px] font-bold flex items-center justify-center ring-2 ring-white">
+                        <div className="w-4 h-4 rounded-full bg-rule text-ink-2 text-[8px] font-bold flex items-center justify-center ring-2 ring-white">
                           +{otherMembers.length - 3}
                         </div>
                       )}
                     </div>
                   )}
 
-                  <span className="capitalize px-1.5 py-0.5 rounded-[4px] bg-[#F4F5F7] text-[11px] text-[#4A4F58] font-mono">
+                  <span className="capitalize px-1.5 py-0.5 rounded-lg bg-paper-sunk text-xs text-ink-2">
                     {doc.role}
                   </span>
 

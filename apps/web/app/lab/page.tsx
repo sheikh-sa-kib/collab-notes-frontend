@@ -258,19 +258,13 @@ export default function SplitBrainLabPage() {
   return (
     <div className="w-full max-w-[1280px] mx-auto px-6 py-8 flex-1 flex flex-col">
       {/* Header */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-[#E3E5EA] gap-4">
+      <div className="flex flex-col md:flex-row md:items-center justify-between pb-6 mb-6 border-b border-rule gap-4">
         <div>
-          <div className="flex items-center gap-2 mb-1">
-            <span className="font-mono text-xs font-semibold px-2 py-0.5 rounded-[4px] bg-[#2C4BD8]/10 text-[#2C4BD8]">
-              SPLIT BRAIN LAB
-            </span>
-            <span className="text-xs text-[#8A9099]">TechSpec §11 Interactive Verification</span>
-          </div>
-          <h1 className="font-serif text-2xl font-bold text-[#14161A]">
-            Deterministic CRDT Convergence Simulator
+          <h1 className="font-serif text-2xl font-bold text-ink">
+            Two people edit while offline
           </h1>
-          <p className="text-sm text-[#4A4F58] mt-0.5">
-            Test concurrent offline divergence, vector clocks, and compare against Naive Last-Write-Wins.
+          <p className="text-sm text-ink-2 mt-0.5">
+            Disconnect both sides, type in each, then reconnect. Compare the merged result with a simple last-write-wins save.
           </p>
         </div>
 
@@ -279,9 +273,9 @@ export default function SplitBrainLabPage() {
           <button
             type="button"
             onClick={triggerConflictScript}
-            className="flex items-center gap-1.5 px-3 py-1.5 rounded-[4px] bg-[#F4F5F7] hover:bg-[#E3E5EA] text-[#14161A] text-xs font-medium border border-[#E3E5EA] transition-colors cursor-pointer"
+            className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-paper-sunk hover:bg-rule text-ink text-xs font-medium border border-rule transition-colors cursor-pointer"
           >
-            <Play className="w-3.5 h-3.5 text-[#8A5A00]" />
+            <Play className="w-3.5 h-3.5 text-warn" />
             <span>Scripted Conflict (C2)</span>
           </button>
 
@@ -292,7 +286,7 @@ export default function SplitBrainLabPage() {
               setOnlineB(true);
               syncNodes();
             }}
-            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-[4px] bg-[#14161A] hover:bg-[#2C4BD8] text-white text-xs font-medium transition-colors cursor-pointer shadow-xs"
+            className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink hover:bg-quill text-white text-xs font-medium transition-colors cursor-pointer shadow-xs"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
             <span>Reconnect & Sync</span>
@@ -302,10 +296,10 @@ export default function SplitBrainLabPage() {
 
       {/* Convergence Status Bar */}
       <div
-        className={`mb-6 p-3 rounded-[6px] border text-xs flex items-center justify-between transition-colors ${
+        className={`mb-6 p-3 rounded-xl border text-xs flex items-center justify-between transition-colors ${
           isConverged
-            ? 'bg-[#1F7A5C]/10 border-[#1F7A5C]/20 text-[#1F7A5C]'
-            : 'bg-[#8A5A00]/10 border-[#8A5A00]/20 text-[#8A5A00]'
+            ? 'bg-ok/10 border-ok/20 text-ok'
+            : 'bg-warn/10 border-warn/20 text-warn'
         }`}
       >
         <div className="flex items-center gap-2 font-medium">
@@ -324,7 +318,7 @@ export default function SplitBrainLabPage() {
         <button
           type="button"
           onClick={syncNodes}
-          className="flex items-center gap-1 px-2 py-0.5 rounded-[4px] bg-white border border-current font-semibold hover:opacity-80 transition-opacity cursor-pointer"
+          className="flex items-center gap-1 px-2 py-0.5 rounded-lg bg-white border border-current font-semibold hover:opacity-80 transition-opacity cursor-pointer"
         >
           <RefreshCw className="w-3 h-3" />
           <span>Cross-Merge Now</span>
@@ -334,20 +328,20 @@ export default function SplitBrainLabPage() {
       {/* Dual Split-Screen Editors */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* Node A (Nadia) */}
-        <div className="border border-[#E3E5EA] rounded-[8px] bg-white p-5 flex flex-col shadow-xs">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E3E5EA]">
+        <div className="border border-rule rounded-2xl bg-white p-5 flex flex-col shadow-xs">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-rule">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#1F7A5C]" />
-              <span className="font-semibold text-sm text-[#14161A]">Client A (Nadia)</span>
-              <span className="text-[11px] font-mono text-[#8A9099]">clientID: 101</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-ok" />
+              <span className="font-semibold text-sm text-ink">Client A (Nadia)</span>
+              <span className="text-[11px] font-mono text-ink-3">clientID: 101</span>
             </div>
             <button
               type="button"
               onClick={() => setOnlineA(!onlineA)}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-xs font-medium cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                 onlineA
-                  ? 'bg-[#1F7A5C]/10 text-[#1F7A5C] hover:bg-[#1F7A5C]/20'
-                  : 'bg-[#8A5A00]/10 text-[#8A5A00] hover:bg-[#8A5A00]/20'
+                  ? 'bg-ok/10 text-ok hover:bg-ok/20'
+                  : 'bg-warn/10 text-warn hover:bg-warn/20'
               }`}
             >
               {onlineA ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
@@ -359,40 +353,40 @@ export default function SplitBrainLabPage() {
             value={textA}
             onChange={(e) => handleEditA(e.target.value)}
             rows={7}
-            className="w-full font-serif text-base leading-relaxed text-[#14161A] p-3 rounded-[4px] bg-[#FCFCFD] border border-[#E3E5EA] focus:outline-none focus:border-[#1F7A5C] resize-none"
+            className="w-full font-serif text-base leading-relaxed text-ink p-3 rounded-lg bg-paper border border-rule focus:outline-none focus:border-ok resize-none"
             placeholder="Type as Nadia…"
           />
 
           {/* Metrics Footer */}
-          <div className="mt-4 pt-3 border-t border-[#E3E5EA] flex items-center justify-between text-xs font-mono text-[#4A4F58]">
+          <div className="mt-4 pt-3 border-t border-rule flex items-center justify-between text-xs font-mono text-ink-2">
             <div>
               State Vector:{' '}
-              <span className="bg-[#F4F5F7] px-1.5 py-0.5 rounded-xs text-[#14161A]">
+              <span className="bg-paper-sunk px-1.5 py-0.5 rounded-xs text-ink">
                 {vectorA}
               </span>
             </div>
             <div>
               Doc Size:{' '}
-              <span className="font-semibold text-[#14161A]">{bytesA} B</span>
+              <span className="font-semibold text-ink">{bytesA} B</span>
             </div>
           </div>
         </div>
 
         {/* Node B (Rafael) */}
-        <div className="border border-[#E3E5EA] rounded-[8px] bg-white p-5 flex flex-col shadow-xs">
-          <div className="flex items-center justify-between pb-3 mb-4 border-b border-[#E3E5EA]">
+        <div className="border border-rule rounded-2xl bg-white p-5 flex flex-col shadow-xs">
+          <div className="flex items-center justify-between pb-3 mb-4 border-b border-rule">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-[#B4402B]" />
-              <span className="font-semibold text-sm text-[#14161A]">Client B (Rafael)</span>
-              <span className="text-[11px] font-mono text-[#8A9099]">clientID: 102</span>
+              <span className="w-2.5 h-2.5 rounded-full bg-danger" />
+              <span className="font-semibold text-sm text-ink">Client B (Rafael)</span>
+              <span className="text-[11px] font-mono text-ink-3">clientID: 102</span>
             </div>
             <button
               type="button"
               onClick={() => setOnlineB(!onlineB)}
-              className={`flex items-center gap-1 px-2.5 py-1 rounded-[4px] text-xs font-medium cursor-pointer transition-colors ${
+              className={`flex items-center gap-1 px-2.5 py-1 rounded-lg text-xs font-medium cursor-pointer transition-colors ${
                 onlineB
-                  ? 'bg-[#1F7A5C]/10 text-[#1F7A5C] hover:bg-[#1F7A5C]/20'
-                  : 'bg-[#8A5A00]/10 text-[#8A5A00] hover:bg-[#8A5A00]/20'
+                  ? 'bg-ok/10 text-ok hover:bg-ok/20'
+                  : 'bg-warn/10 text-warn hover:bg-warn/20'
               }`}
             >
               {onlineB ? <Wifi className="w-3 h-3" /> : <WifiOff className="w-3 h-3" />}
@@ -404,21 +398,21 @@ export default function SplitBrainLabPage() {
             value={textB}
             onChange={(e) => handleEditB(e.target.value)}
             rows={7}
-            className="w-full font-serif text-base leading-relaxed text-[#14161A] p-3 rounded-[4px] bg-[#FCFCFD] border border-[#E3E5EA] focus:outline-none focus:border-[#B4402B] resize-none"
+            className="w-full font-serif text-base leading-relaxed text-ink p-3 rounded-lg bg-paper border border-rule focus:outline-none focus:border-danger resize-none"
             placeholder="Type as Rafael…"
           />
 
           {/* Metrics Footer */}
-          <div className="mt-4 pt-3 border-t border-[#E3E5EA] flex items-center justify-between text-xs font-mono text-[#4A4F58]">
+          <div className="mt-4 pt-3 border-t border-rule flex items-center justify-between text-xs font-mono text-ink-2">
             <div>
               State Vector:{' '}
-              <span className="bg-[#F4F5F7] px-1.5 py-0.5 rounded-xs text-[#14161A]">
+              <span className="bg-paper-sunk px-1.5 py-0.5 rounded-xs text-ink">
                 {vectorB}
               </span>
             </div>
             <div>
               Doc Size:{' '}
-              <span className="font-semibold text-[#14161A]">{bytesB} B</span>
+              <span className="font-semibold text-ink">{bytesB} B</span>
             </div>
           </div>
         </div>
@@ -427,35 +421,35 @@ export default function SplitBrainLabPage() {
       {/* Side-by-Side: CRDT vs Naive LWW Control */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-8">
         {/* CRDT Result */}
-        <div className="p-4 rounded-[6px] border border-[#1F7A5C]/30 bg-[#1F7A5C]/5">
+        <div className="p-4 rounded-xl border border-ok/30 bg-ok/5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#1F7A5C] uppercase tracking-wider">
+            <span className="text-xs font-bold text-ok">
               CRDT Result (Marginalia Invariant)
             </span>
-            <span className="text-[11px] font-mono text-[#1F7A5C]">Zero Data Loss</span>
+            <span className="text-[11px] font-mono text-ok">Zero Data Loss</span>
           </div>
-          <p className="font-serif text-sm text-[#14161A] bg-white p-3 rounded-[4px] border border-[#1F7A5C]/20 leading-relaxed">
+          <p className="font-serif text-sm text-ink bg-white p-3 rounded-lg border border-ok/20 leading-relaxed">
             {textA}
           </p>
-          <div className="mt-2 text-[11px] text-[#4A4F58]">
+          <div className="mt-2 text-[11px] text-ink-2">
             Both Nadia&apos;s and Rafael&apos;s concurrent edits are deterministically preserved.
           </div>
         </div>
 
         {/* Naive LWW Result */}
-        <div className="p-4 rounded-[6px] border border-[#B4402B]/30 bg-[#B4402B]/5">
+        <div className="p-4 rounded-xl border border-danger/30 bg-danger/5">
           <div className="flex items-center justify-between mb-2">
-            <span className="text-xs font-bold text-[#B4402B] uppercase tracking-wider">
+            <span className="text-xs font-bold text-danger">
               Naive Last-Write-Wins (LWW) Control
             </span>
-            <span className="text-[11px] font-mono text-[#B4402B] font-bold">
+            <span className="text-[11px] font-mono text-danger font-bold">
               {lwwLost > 0 ? `-${lwwLost} chars silently destroyed` : 'No conflict yet'}
             </span>
           </div>
-          <p className="font-serif text-sm text-[#14161A] bg-white p-3 rounded-[4px] border border-[#B4402B]/20 leading-relaxed">
+          <p className="font-serif text-sm text-ink bg-white p-3 rounded-lg border border-danger/20 leading-relaxed">
             {lwwText}
           </p>
-          <div className="mt-2 text-[11px] text-[#B4402B]">
+          <div className="mt-2 text-[11px] text-danger">
             {lwwLost > 0
               ? 'LWW blindly replaced the document with the later timestamp. Nadia\'s edit was obliterated.'
               : 'Whole-document replace will erase the earlier contributor upon merge.'}
@@ -464,13 +458,13 @@ export default function SplitBrainLabPage() {
       </div>
 
       {/* Author-Colored Operation Log */}
-      <div className="border border-[#E3E5EA] rounded-[8px] bg-white p-5">
-        <h3 className="font-mono text-xs font-bold text-[#4A4F58] uppercase tracking-wider mb-3">
+      <div className="border border-rule rounded-2xl bg-white p-5">
+        <h3 className="font-mono text-xs font-bold text-ink-2 mb-3">
           Author-Colored Operation Ledger ({opLog.length})
         </h3>
-        <div className="divide-y divide-[#E3E5EA] max-h-56 overflow-y-auto font-mono text-xs">
+        <div className="divide-y divide-rule max-h-56 overflow-y-auto font-mono text-xs">
           {opLog.length === 0 ? (
-            <div className="py-4 text-center text-[#8A9099] italic">
+            <div className="py-4 text-center text-ink-3 italic">
               Perform an edit or click &ldquo;Scripted Conflict&rdquo; to observe operation deltas
             </div>
           ) : (
@@ -481,13 +475,13 @@ export default function SplitBrainLabPage() {
                     style={{ backgroundColor: op.color }}
                     className="w-2 h-2 rounded-full shrink-0"
                   />
-                  <span className="text-[#8A9099]">{op.time}</span>
-                  <span className="font-semibold text-[#14161A]">{op.author}:</span>
-                  <span className="text-[#4A4F58] truncate font-serif italic text-[13px]">
+                  <span className="text-ink-3">{op.time}</span>
+                  <span className="font-semibold text-ink">{op.author}:</span>
+                  <span className="text-ink-2 truncate font-serif italic text-[13px]">
                     &ldquo;{op.textSnippet}&rdquo;
                   </span>
                 </div>
-                <span className="text-[#8A9099] shrink-0">{op.byteSize} B</span>
+                <span className="text-ink-3 shrink-0">{op.byteSize} B</span>
               </div>
             ))
           )}

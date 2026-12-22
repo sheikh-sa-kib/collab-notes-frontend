@@ -2,7 +2,7 @@
 
 import React, { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { useRouter } from 'next/navigation';
+import { usePathname, useRouter } from 'next/navigation';
 import { colorForSeed } from '@marginalia/shared';
 import { LogOut } from 'lucide-react';
 
@@ -15,6 +15,7 @@ interface User {
 
 export function HeaderUser() {
   const router = useRouter();
+  const pathname = usePathname();
   const [user, setUser] = useState<User | null>(null);
   const [loaded, setLoaded] = useState(false);
 
@@ -22,13 +23,12 @@ export function HeaderUser() {
     fetch('/api/me')
       .then((res) => (res.ok ? res.json() : null))
       .then((json) => {
-        if (json?.data?.user) {
-          setUser(json.data.user);
-        }
+        setUser(json?.data?.user ?? null);
       })
       .catch(() => {})
       .finally(() => setLoaded(true));
-  }, []);
+    // The layout survives client navigation, so ask again after sign-in or sign-up moves the page
+  }, [pathname]);
 
   const handleLogout = async () => {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -45,7 +45,7 @@ export function HeaderUser() {
     return (
       <Link
         href="/sign-in"
-        className="text-[#4A4F58] hover:text-[#14161A] text-xs font-medium px-2.5 py-1 rounded-[4px] border border-[#E3E5EA] hover:border-[#14161A] transition-colors"
+        className="text-ink-2 hover:text-ink text-sm font-medium whitespace-nowrap px-3.5 py-1.5 rounded-lg border border-rule hover:border-ink transition-colors"
       >
         Sign in
       </Link>
@@ -56,20 +56,20 @@ export function HeaderUser() {
 
   return (
     <div className="flex items-center gap-3 text-xs">
-      <div className="flex items-center gap-1.5 text-[#14161A]">
+      <div className="flex items-center gap-1.5 text-ink">
         <span
           style={{ backgroundColor: color }}
           className="w-4 h-4 rounded-full text-white text-[9px] font-bold flex items-center justify-center"
         >
           {user.name.charAt(0).toUpperCase()}
         </span>
-        <span className="font-medium truncate max-w-[120px]">{user.name}</span>
+        <span className="hidden sm:inline font-medium truncate max-w-[120px]">{user.name}</span>
       </div>
       <button
         type="button"
         onClick={handleLogout}
         title="Sign out"
-        className="text-[#8A9099] hover:text-[#B4402B] p-1 rounded-xs transition-colors cursor-pointer"
+        className="text-ink-3 hover:text-danger p-1 rounded-xs transition-colors cursor-pointer"
         aria-label="Sign out"
       >
         <LogOut className="w-3.5 h-3.5" />

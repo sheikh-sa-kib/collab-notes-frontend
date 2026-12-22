@@ -44,7 +44,7 @@ export async function POST(req: NextRequest) {
     const token = await createSession(
       user.id,
       req.headers.get('user-agent'),
-      req.headers.get('x-forwarded-for') || null
+      req.headers.get('x-forwarded-for')?.split(',')[0]?.trim() || null
     );
 
     const res = successResponse(

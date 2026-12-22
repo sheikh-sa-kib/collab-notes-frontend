@@ -74,7 +74,7 @@ export function VersionHistory({ docId, ydoc, canRestore }: Props) {
         aria-expanded={open}
         aria-controls="version-history"
         onClick={() => setOpen((o) => !o)}
-        className="text-xs text-[#4A4F58] hover:text-[#2C4BD8] font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#E3E5EA] hover:border-[#2C4BD8] transition-colors"
+        className="text-xs text-ink-2 hover:text-quill font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-rule hover:border-quill transition-colors"
       >
         <History className="w-3.5 h-3.5" aria-hidden="true" />
         <span>History</span>
@@ -84,10 +84,10 @@ export function VersionHistory({ docId, ydoc, canRestore }: Props) {
         <section
           id="version-history"
           aria-label="Version history"
-          className="absolute right-0 top-9 z-20 w-80 max-w-[90vw] bg-white border border-[#E3E5EA] rounded-[4px] shadow-sm p-3 text-xs text-[#4A4F58]"
+          className="absolute right-0 top-9 z-20 w-80 max-w-[90vw] bg-white border border-rule rounded-lg shadow-sm p-3 text-xs text-ink-2"
         >
           <div className="flex items-center justify-between mb-2">
-            <h2 className="font-semibold text-[#14161A]">Restore points</h2>
+            <h2 className="font-semibold text-ink">Restore points</h2>
             {canRestore && (
               <button
                 type="button"
@@ -103,32 +103,32 @@ export function VersionHistory({ docId, ydoc, canRestore }: Props) {
                     setBusy(null);
                   }
                 }}
-                className="text-[#2C4BD8] hover:underline disabled:opacity-50"
+                className="text-quill hover:underline disabled:opacity-50"
               >
                 {busy === 'save' ? 'Saving…' : 'Save version'}
               </button>
             )}
           </div>
 
-          {error && <p role="alert" className="mb-2 text-[#B3261E]">{error}</p>}
+          {error && <p role="alert" className="mb-2 text-danger">{error}</p>}
           {versions === null && !error && <p>Loading…</p>}
           {versions?.length === 0 && (
             <p>No restore points yet. One is saved automatically as the document grows, or use “Save version”.</p>
           )}
 
-          <ul className="max-h-72 overflow-y-auto divide-y divide-[#E3E5EA]">
+          <ul className="max-h-72 overflow-y-auto divide-y divide-rule">
             {versions?.map((v) => (
               <li key={v.id} className="py-2">
                 <div className="flex items-center justify-between gap-2">
                   <div>
-                    <div className="text-[#14161A]">{v.label ?? 'Restore point'}</div>
-                    <time dateTime={v.createdAt} className="text-[#8A9099]">
+                    <div className="text-ink">{v.label ?? 'Restore point'}</div>
+                    <time dateTime={v.createdAt} className="text-ink-3">
                       {new Date(v.createdAt).toLocaleString()}
                       {v.createdBy ? ` · ${v.createdBy}` : ''}
                     </time>
                   </div>
                   {canRestore && confirmId !== v.id && (
-                    <button type="button" onClick={() => setConfirmId(v.id)} className="text-[#2C4BD8] hover:underline">
+                    <button type="button" onClick={() => setConfirmId(v.id)} className="text-quill hover:underline">
                       Restore
                     </button>
                   )}
@@ -140,7 +140,7 @@ export function VersionHistory({ docId, ydoc, canRestore }: Props) {
                       type="button"
                       disabled={busy !== null}
                       onClick={() => restore(v)}
-                      className="font-semibold text-[#2C4BD8] hover:underline disabled:opacity-50"
+                      className="font-semibold text-quill hover:underline disabled:opacity-50"
                     >
                       {busy === v.id ? 'Restoring…' : 'Yes, restore'}
                     </button>

@@ -1,20 +1,21 @@
 @import "tailwindcss";
 
 @theme {
-  /* Surface — cool paper, never cream */
-  --color-paper: #FCFCFD;
-  --color-paper-sunk: #F4F5F7;
+  /* A green-black ink on white sheets, one highlighter, one margin rule */
+  --color-paper: #F1F4F3;
+  --color-paper-sunk: #E7ECEA;
   --color-paper-raised: #FFFFFF;
 
-  /* Ink */
-  --color-ink: #14161A;
-  --color-ink-2: #4A4F58;
-  --color-ink-3: #8A9099;
-  --color-rule: #E3E5EA;
-  --color-rule-strong: #C8CCD4;
+  --color-ink: #11201D;
+  --color-ink-2: #46544F;
+  --color-ink-3: #66746F;
+  --color-rule: #DCE3E0;
+  --color-rule-strong: #BFCAC6;
 
-  /* Quill accent */
-  --color-quill: #2C4BD8;
+  --color-quill: #0B6B5B;
+  --color-quill-strong: #07503F;
+  --color-mark: #FFE588;
+  --color-margin: #E0707C;
 
   /* Presence palette */
   --presence-1: #1F7A5C;
@@ -27,21 +28,22 @@
   --presence-8: #5A4636;
 
   /* Status */
-  --color-ok: #1F7A5C;
+  --color-ok: #0B7A55;
   --color-warn: #8A5A00;
   --color-danger: #B4402B;
 
   --radius-sm: 4px;
-  --radius-md: 10px;
+  --radius-md: 12px;
 
   /* Faces are loaded by next/font in app/fonts.ts; overriding Tailwind's tokens switches every
      existing font-serif / font-sans / font-mono class to the spec faces with no TSX changes. */
   --font-serif: var(--font-newsreader), Georgia, serif;
-  --font-sans: var(--font-karla), system-ui, sans-serif;
+  --font-sans: var(--font-schibsted), system-ui, sans-serif;
   --font-mono: var(--font-plex-mono), ui-monospace, monospace;
 }
 
 :root {
+  scrollbar-gutter: stable;
   color-scheme: light;
   background-color: var(--color-paper);
   color: var(--color-ink);
@@ -59,7 +61,7 @@ body {
 }
 
 ::selection {
-  background-color: rgba(44, 75, 216, 0.14);
+  background-color: var(--color-mark);
 }
 
 /* TipTap Editor Styles per Design §4 and §6 */
@@ -234,4 +236,12 @@ body {
 
 .animate-margin-draw {
   animation: draw-margin 420ms cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+/* A white sheet with the notebook's red margin line */
+.sheet {
+  background: linear-gradient(to right, transparent 2.75rem, var(--color-margin) 2.75rem, var(--color-margin) calc(2.75rem + 1px), transparent calc(2.75rem + 1px)) var(--color-paper-raised);
+  border: 1px solid var(--color-rule);
+  border-radius: var(--radius-md);
+  padding-left: 3.75rem;
 }

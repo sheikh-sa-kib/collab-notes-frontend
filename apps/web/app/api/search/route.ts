@@ -20,7 +20,9 @@ export async function GET(req: NextRequest) {
     // Schema §4.4: Full-text search with membership join INSIDE the query
     const sql = `
       SELECT d.id, d.slug, d.title,
-             ts_headline('english', d.plain_text, query_term, 'MaxFragments=2, MinWords=5, MaxWords=18') as excerpt,
+             -- control characters mark the matches, so the page never has to parse note text as HTML
+             ts_headline('english', d.plain_text, query_term,
+               'MaxFragments=2, MinWords=5, MaxWords=18, StartSel=' || chr(2) || ', StopSel=' || chr(3)) as excerpt,
              ts_rank(d.search_vector, query_term) as rank,
              d.updated_at as "updatedAt"
       FROM documents d

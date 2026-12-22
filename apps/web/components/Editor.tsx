@@ -199,7 +199,7 @@ export function Editor({ docId, slug, initialTitle, role, user }: EditorProps) {
   };
 
   return (
-    <div className="flex-1 w-full max-w-[1040px] mx-auto px-6 py-10 flex gap-4">
+    <div className="flex-1 w-full max-w-[1040px] mx-auto px-3 sm:px-6 py-6 sm:py-10 flex gap-2 sm:gap-4">
       {/* Floating Quiet Toolbar */}
       <div className="w-10 shrink-0 hidden md:block">
         <EditorToolbar editor={editor} readOnly={!isEditable} />
@@ -209,17 +209,17 @@ export function Editor({ docId, slug, initialTitle, role, user }: EditorProps) {
       <PresenceRail />
 
       {/* Main Manuscript Text Column (68ch measure per Design §4) */}
-      <div className="flex-1 max-w-[68ch]">
+      <div className="flex-1 min-w-0 max-w-[76ch] self-start bg-paper-raised border border-rule rounded-xl p-5 sm:p-10">
         {/* Document Top Bar: Role badge & Share Sheet Intercept Link */}
-        <div className="flex items-center justify-between mb-4 pb-2 border-b border-[#E3E5EA]/60">
-          <span className="text-xs text-[#8A9099] font-mono capitalize">
+        <div className="flex items-center justify-between mb-4 pb-2 border-b border-rule/60">
+          <span className="text-xs text-ink-3 capitalize">
             {role}
           </span>
           <div className="flex items-center gap-2">
           <VersionHistory docId={docId} ydoc={collab?.ydoc ?? null} canRestore={isEditable} />
           <NextLink
             href={`/d/${slug}/share`}
-            className="text-xs text-[#4A4F58] hover:text-[#2C4BD8] font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-[4px] border border-[#E3E5EA] hover:border-[#2C4BD8] transition-colors"
+            className="text-xs text-ink-2 hover:text-quill font-medium flex items-center gap-1.5 px-2.5 py-1 rounded-lg border border-rule hover:border-quill transition-colors"
           >
             <Users className="w-3.5 h-3.5" />
             <span>Share</span>
@@ -229,7 +229,7 @@ export function Editor({ docId, slug, initialTitle, role, user }: EditorProps) {
 
         {/* Read-only or Permission Revoked Notice */}
         {readOnlyNotice && (
-          <div className="mb-6 p-3 rounded-[4px] bg-[#8A5A00]/10 border border-[#8A5A00]/20 text-[#8A5A00] text-xs flex items-center gap-2">
+          <div className="mb-6 p-3 rounded-lg bg-warn/10 border border-warn/20 text-warn text-xs flex items-center gap-2">
             <AlertCircle className="w-4 h-4 shrink-0" />
             <span>{readOnlyNotice}</span>
           </div>
@@ -243,7 +243,7 @@ export function Editor({ docId, slug, initialTitle, role, user }: EditorProps) {
           readOnly={!isEditable}
           aria-label="Document Title"
           placeholder="Untitled"
-          className="w-full font-serif font-semibold text-3xl mb-8 bg-transparent text-[#14161A] placeholder:text-[#8A9099] border-none focus:outline-none"
+          className="w-full font-serif font-semibold text-3xl mb-8 bg-transparent text-ink placeholder:text-ink-3 border-none focus:outline-none"
         />
 
         {/* Editor Surface — No bordered card box */}
