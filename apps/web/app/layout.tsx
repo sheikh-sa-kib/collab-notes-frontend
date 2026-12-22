@@ -19,6 +19,8 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${newsreader.variable} ${schibsted.variable} ${plexMono.variable}`}>
       <body className="bg-paper text-ink antialiased min-h-screen flex flex-col selection:bg-mark">
+        {/* Wakes the free Render backend early; it sleeps after 15 idle minutes. */}
+        <img src="https://collab-notes-backend-awho.onrender.com/healthz" alt="" hidden />
         <header className="h-14 border-b border-rule px-4 sm:px-6 flex items-center justify-between gap-3 text-[0.9375rem] select-none sticky top-0 bg-paper-raised z-30">
           <div className="flex items-center gap-4 sm:gap-7 min-w-0">
             <Link href="/" className="font-serif font-semibold text-xl text-ink tracking-tight whitespace-nowrap">
