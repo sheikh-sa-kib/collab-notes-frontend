@@ -276,7 +276,7 @@ export default function SplitBrainLabPage() {
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-paper-sunk hover:bg-rule text-ink text-xs font-medium border border-rule transition-colors cursor-pointer"
           >
             <Play className="w-3.5 h-3.5 text-warn" />
-            <span>Scripted Conflict (C2)</span>
+            <span className="whitespace-nowrap">Run a conflict</span>
           </button>
 
           <button
@@ -289,7 +289,7 @@ export default function SplitBrainLabPage() {
             className="flex items-center gap-1.5 px-3.5 py-1.5 rounded-lg bg-ink hover:bg-quill text-white text-xs font-medium transition-colors cursor-pointer shadow-xs"
           >
             <ArrowRightLeft className="w-3.5 h-3.5" />
-            <span>Reconnect & Sync</span>
+            <span className="whitespace-nowrap">Reconnect &amp; sync</span>
           </button>
         </div>
       </div>
@@ -465,7 +465,7 @@ export default function SplitBrainLabPage() {
         <div className="divide-y divide-rule max-h-56 overflow-y-auto font-mono text-xs">
           {opLog.length === 0 ? (
             <div className="py-4 text-center text-ink-3 italic">
-              Perform an edit or click &ldquo;Scripted Conflict&rdquo; to observe operation deltas
+              Perform an edit or click &ldquo;Run a conflict&rdquo; to observe operation deltas
             </div>
           ) : (
             opLog.map((op) => (
